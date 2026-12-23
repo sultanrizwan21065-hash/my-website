@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySmart — Student Learning & Exam Helper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #e0e7ff;
+      --secondary: #8b5cf6;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 4px 20px rgba(99, 102, 241, 0.12);
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 40%, #f5f3ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.15rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.4rem;
+      background: #f1f5f9;
+      padding: 0.3rem;
+      border-radius: 12px;
+    }
+
+    .nav-tab {
+      padding: 0.5rem 1rem;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-tab.active {
+      background: white;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .nav-tab:hover:not(.active) { color: var(--text); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Profile / Selection Bar */
+    .profile-bar {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .profile-bar label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-bar select {
+      padding: 0.5rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: #f8fafc;
+      color: var(--text);
+      min-width: 140px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .profile-bar select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+    }
+
+    .profile-summary {
+      margin-left: auto;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 0.45rem 0.9rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero p {
+      opacity: 0.9;
+      font-size: 1rem;
+      max-width: 520px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .nav-tabs { display: none; }
+      .profile-summary { width: 100%; text-align: center; margin-left: 0; }
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-card .num { font-size: 1.6rem; font-weight: 800; }
+    .stat-card .label { font-size: 0.75rem; opacity: 0.85; }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 1.75rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary-light);
+    }
+
+    .tool-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tool-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .tool-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Topic chips */
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .chip {
+      padding: 0.4rem 0.9rem;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* Flashcards */
+    .flashcard-area { max-width: 560px; margin: 0 auto; }
+
+    .flashcard {
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid var(--border);
+      transition: transform 0.3s;
+    }
+
+    .flashcard.flipped { background: linear-gradient(135deg, #eef2ff, #f5f3ff); }
+
+    .flashcard .side-label {
+      position: absolute;
+      top: 1rem;
+      left: 1.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .flashcard .content {
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .flashcard .meta {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .flashcard .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .card-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.7rem 1.3rem;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-success { background: var(--success); color: white; }
+    .btn-danger { background: var(--danger); color: white; }
+
+    /* Quiz */
+    .quiz-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .quiz-progress {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 99px;
+      transition: width 0.3s;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.6rem;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option.correct {
+      border-color: var(--success);
+      background: #d1fae5;
+    }
+
+    .option.wrong {
+      border-color: var(--danger);
+      background: #fee2e2;
+    }
+
+    /* Reading */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 800px) {
+      .reading-layout { grid-template-columns: 1fr; }
+    }
+
+    .reader-box {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      min-height: 400px;
+    }
+
+    .reader-box textarea {
+      width: 100%;
+      height: 340px;
+      border: none;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.7;
+      outline: none;
+      color: var(--text);
+    }
+
+    .side-panel {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+    }
+
+    .side-panel h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .note-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Timer */
+    .timer-display {
+      font-size: 4.5rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--primary-dark);
+      letter-spacing: -2px;
+      margin: 1.5rem 0;
+    }
+
+    .timer-modes {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .mode-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    /* Chat */
+    .chat-box {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      height: 480px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      background: #f8fafc;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      font-size: 0.925rem;
+      line-height: 1.5;
+    }
+
+    .msg.bot {
+      background: white;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-area {
+      padding: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .chat-input-area input:focus { border-color: var(--primary); }
+
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 0.5rem;
+      z-index: 100;
+      justify-content: space-around;
+    }
+
+    .mobile-nav button {
+      background: none;
+      border: none;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.4rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .mobile-nav button.active { color: var(--primary); }
+
+    @media (max-width: 700px) {
+      .mobile-nav { display: flex; }
+      .container { padding-bottom: 80px; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      StudySmart
+    </div>
+    <div class="nav-tabs" id="desktopNav">
+      <button class="nav-tab active" data-page="dashboard">Home</button>
+      <button class="nav-tab" data-page="flashcards">Flashcards</button>
+      <button class="nav-tab" data-page="quiz">Practice Quiz</button>
+      <button class="nav-tab" data-page="reading">Reading & Notes</button>
+      <button class="nav-tab" data-page="timer">Focus Timer</button>
+      <button class="nav-tab" data-page="assistant">Study AI</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- PROFILE SELECTOR (always visible) -->
+    <div class="profile-bar">
+      <div>
+        <label>Country / Region</label>
+        <select id="selCountry" onchange="onProfileChange()">
+          <option value="General">General / International</option>
+          <option value="Pakistan">Pakistan</option>
+          <option value="India">India</option>
+          <option value="USA">United States</option>
+          <option value="UK">United Kingdom</option>
+          <option value="Canada">Canada</option>
+          <option value="Australia">Australia</option>
+          <option value="UAE">UAE / Middle East</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Class / Grade</label>
+        <select id="selClass" onchange="onProfileChange()">
+          <option value="6-8">Middle School (6–8)</option>
+          <option value="9-10">Secondary (9–10)</option>
+          <option value="11-12" selected>Higher Secondary (11–12)</option>
+          <option value="College">College / University</option>
+          <option value="Competitive">Competitive Exams</option>
+        </select>
+      </div>
+      <div>
+        <label>Subject</label>
+        <select id="selSubject" onchange="onProfileChange()">
+          <option value="General">General Study Skills</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Biology">Biology</option>
+          <option value="English">English / Language</option>
+          <option value="History">History</option>
+          <option value="Computer">Computer Science</option>
+          <option value="Economics">Economics / Business</option>
+        </select>
+      </div>
+      <div class="profile-summary" id="profileSummary">
+        Higher Secondary · General Study Skills
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="dashboard">
+      <div class="hero">
+        <h1>Ready to level up your learning?</h1>
+        <p id="heroText">Select your class, country, subject and topics above — then use the tools below for personalized practice.</p>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="num" id="statCards">0</div>
+            <div class="label">Cards Reviewed</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="statQuizzes">0</div>
+            <div class="label">Quizzes Taken</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="statMinutes">0</div>
+            <div class="label">Focus Minutes</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="statStreak">1</div>
+            <div class="label">Day Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">🎯 Choose Topics</div>
+      <div class="topic-chips" id="topicChips"></div>
+
+      <div class="section-title">🚀 Quick Tools</div>
+      <div class="tools-grid">
+        <div class="tool-card" onclick="showPage('flashcards')">
+          <div class="tool-icon" style="background:#e0e7ff;">🃏</div>
+          <h3>Flashcards</h3>
+          <p>Memorize key terms for your selected subject & topics</p>
+        </div>
+        <div class="tool-card" onclick="showPage('quiz')">
+          <div class="tool-icon" style="background:#fce7f3;">📝</div>
+          <h3>Practice Quiz</h3>
+          <p>Test yourself with questions matched to your level</p>
+        </div>
+        <div class="tool-card" onclick="showPage('reading')">
+          <div class="tool-icon" style="background:#d1fae5;">📖</div>
+          <h3>Reading & Notes</h3>
+          <p>Paste text, highlight ideas, and save key points</p>
+        </div>
+        <div class="tool-card" onclick="showPage('timer')">
+          <div class="tool-icon" style="background:#ffedd5;">⏱️</div>
+          <h3>Focus Timer</h3>
+          <p>Pomodoro technique for deep work sessions</p>
+        </div>
+        <div class="tool-card" onclick="showPage('assistant')">
+          <div class="tool-icon" style="background:#ede9fe;">🤖</div>
+          <h3>Study AI Assistant</h3>
+          <p>Ask questions about study methods & your subject</p>
+        </div>
+        <div class="tool-card" onclick="showPage('tips')">
+          <div class="tool-icon" style="background:#fef3c7;">💡</div>
+          <h3>Study Tips</h3>
+          <p>Proven techniques for better retention & exams</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div class="page" id="flashcards">
+      <div class="section-title">🃏 Flashcards <span id="fcSubjectLabel" style="font-weight:500; color:var(--text-muted); font-size:0.9rem;"></span></div>
+      <div class="topic-chips" id="fcTopicChips"></div>
+      <div class="flashcard-area">
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div class="side-label" id="cardSide">Front</div>
+          <div class="meta" id="cardMeta"></div>
+          <div class="content" id="cardContent">Select a subject to load cards</div>
+          <div class="hint">Click to flip</div>
+        </div>
+        <div class="card-controls">
+          <button class="btn btn-outline" onclick="prevCard()">← Prev</button>
+          <button class="btn btn-danger" onclick="markCard(false)">Still Learning</button>
+          <button class="btn btn-success" onclick="markCard(true)">Got It ✓</button>
+          <button class="btn btn-outline" onclick="nextCard()">Next →</button>
+        </div>
+        <p style="text-align:center; margin-top:1rem; color:var(--text-muted); font-size:0.85rem;">
+          Card <span id="cardNum">1</span> of <span id="cardTotal">0</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="page" id="quiz">
+      <div class="section-title">📝 Practice Quiz <span id="quizSubjectLabel" style="font-weight:500; color:var(--text-muted); font-size:0.9rem;"></span></div>
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quizBar" style="width:10%"></div>
+        </div>
+        <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">
+          Question <span id="qNum">1</span> of <span id="qTotal">0</span>
+        </div>
+        <div class="question-text" id="questionText">Loading...</div>
+        <div id="options"></div>
+        <div style="margin-top:1.25rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="nextQBtn" onclick="nextQuestion()" style="display:none;">Next Question →</button>
+          <button class="btn btn-outline" onclick="restartQuiz()">Restart Quiz</button>
+        </div>
+        <div id="quizResult" style="margin-top:1rem; font-weight:600; display:none;"></div>
+      </div>
+    </div>
+
+    <!-- READING -->
+    <div class="page" id="reading">
+      <div class="section-title">📖 Reading & Notes</div>
+      <div class="reading-layout">
+        <div class="reader-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+            <strong>Paste or type your text</strong>
+            <button class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="clearReader()">Clear</button>
+          </div>
+          <textarea id="readerText" placeholder="Paste an article, textbook excerpt, or notes here..."></textarea>
+        </div>
+        <div class="side-panel">
+          <h3>📌 Key Points</h3>
+          <div style="display:flex; gap:0.4rem; margin-bottom:0.85rem;">
+            <input type="text" id="noteInput" placeholder="Add a note..." style="flex:1; padding:0.55rem 0.75rem; border:1.5px solid var(--border); border-radius:10px; font-size:0.875rem; outline:none;">
+            <button class="btn btn-primary" style="padding:0.55rem 0.85rem;" onclick="addNote()">+</button>
+          </div>
+          <div id="notesList"></div>
+          <div style="margin-top:1.25rem;">
+            <h3>✨ Quick Actions</h3>
+            <button class="btn btn-outline" style="width:100%; margin-bottom:0.5rem; justify-content:center;" onclick="countWords()">Count Words</button>
+            <button class="btn btn-outline" style="width:100%; margin-bottom:0.5rem; justify-content:center;" onclick="estimateReadTime()">Reading Time</button>
+            <p id="readerStats" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.5rem;"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMER -->
+    <div class="page" id="timer">
+      <div class="section-title">⏱️ Focus Timer (Pomodoro)</div>
+      <div style="max-width:420px; margin:0 auto; text-align:center;">
+        <div class="timer-modes">
+          <button class="mode-btn active" data-mins="25" onclick="setMode(25, this)">Focus 25</button>
+          <button class="mode-btn" data-mins="5" onclick="setMode(5, this)">Break 5</button>
+          <button class="mode-btn" data-mins="15" onclick="setMode(15, this)">Long Break</button>
+        </div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="timerBtn" onclick="toggleTimer()">Start</button>
+          <button class="btn btn-outline" onclick="resetTimer()">Reset</button>
+        </div>
+        <p style="margin-top:1.5rem; color:var(--text-muted); font-size:0.9rem;">
+          Sessions completed today: <strong id="sessionsCount">0</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- STUDY AI -->
+    <div class="page" id="assistant">
+      <div class="section-title">🤖 Study AI Assistant</div>
+      <p style="color:var(--text-muted); margin-bottom:1rem; font-size:0.95rem;">Ask about study techniques, exam strategies, or your selected subject.</p>
+      <div class="chat-box">
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot">
+            Hi! I'm your Study Assistant. Tell me your subject or ask about study methods, exam prep, memorization, focus, or reading tips.<br><br>
+            Your current selection will help me give more relevant advice.
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="Ask a study question..." onkeydown="if(event.key==='Enter') sendChat()">
+          <button class="send-btn" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="page" id="tips">
+      <div class="section-title">💡 Proven Study Tips</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:1rem;">
+        <div class="tool-card" style="cursor:default;">
+          <h3>🧠 Active Recall</h3>
+          <p>Don't just re-read. Close the book and try to write or say what you remember. Testing yourself is one of the most effective ways to learn.</p>
+        </div>
+        <div class="tool-card" style="cursor:default;">
+          <h3>📅 Spaced Repetition</h3>
+          <p>Review material at increasing intervals (1 day, 3 days, 1 week...). This fights the forgetting curve better than cramming.</p>
+        </div>
+        <div class="tool-card" style="cursor:default;">
+          <h3>🍅 Pomodoro Technique</h3>
+          <p>25 minutes focused work + 5 minute break. After 4 sessions, take a longer 15–30 min break. Protects focus and prevents burnout.</p>
+        </div>
+        <div class="tool-card" style="cursor:default;">
+          <h3>✍️ Feynman Technique</h3>
+          <p>Explain the concept in simple words as if teaching a 12-year-old. Gaps in your explanation show what you still need to learn.</p>
+        </div>
+        <div class="tool-card" style="cursor:default;">
+          <h3>📝 Interleaving</h3>
+          <p>Mix different topics or problem types in one study session instead of blocking one subject for hours.</p>
+        </div>
+        <div class="tool-card" style="cursor:default;">
+          <h3>😴 Sleep & Exercise</h3>
+          <p>Sleep consolidates memory. Even short walks improve focus and mood. Don't sacrifice sleep for extra study hours before exams.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    StudySmart — Choose your class, country, subject & topics for personalized practice.
+  </footer>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="active" data-page="dashboard" onclick="showPage('dashboard')">🏠<span>Home</span></button>
+    <button data-page="flashcards" onclick="showPage('flashcards')">🃏<span>Cards</span></button>
+    <button data-page="quiz" onclick="showPage('quiz')">📝<span>Quiz</span></button>
+    <button data-page="timer" onclick="showPage('timer')">⏱️<span>Timer</span></button>
+    <button data-page="assistant" onclick="showPage('assistant')">🤖<span>AI</span></button>
+  </div>
+
+  <script>
+    // ========== CONTENT DATA ==========
+    const TOPICS = {
+      "General": ["Study Skills", "Exam Strategy", "Time Management", "Memory Techniques"],
+      "Mathematics": ["Algebra", "Geometry", "Trigonometry", "Calculus", "Statistics", "Functions"],
+      "Physics": ["Mechanics", "Waves", "Electricity", "Magnetism", "Thermodynamics", "Optics"],
+      "Chemistry": ["Atomic Structure", "Chemical Bonding", "Stoichiometry", "Organic Chemistry", "Acids & Bases", "Periodic Table"],
+      "Biology": ["Cell Biology", "Genetics", "Human Physiology", "Ecology", "Evolution", "Plant Biology"],
+      "English": ["Grammar", "Vocabulary", "Reading Comprehension", "Essay Writing", "Literature"],
+      "History": ["World History", "Modern History", "Ancient Civilizations", "Political History"],
+      "Computer": ["Programming Basics", "Data Structures", "Algorithms", "Databases", "Networking"],
+      "Economics": ["Microeconomics", "Macroeconomics", "Market Structures", "National Income"]
+    };
+
+    // Sample flashcards by subject + topic
+    const CARD_BANK = {
+      "General|Study Skills": [
+        { front: "What is Active Recall?", back: "Trying to remember information without looking at notes. One of the most effective learning methods." },
+        { front: "What is Spaced Repetition?", back: "Reviewing material at increasing intervals to fight the forgetting curve." },
+        { front: "Feynman Technique", back: "Explain a concept in simple language as if teaching a child. Gaps show what you still need to learn." },
+        { front: "Pomodoro Technique", back: "25 minutes focused work + 5 minute break. After 4 cycles take a longer break." }
+      ],
+      "General|Exam Strategy": [
+        { front: "Best way to prepare for exams?", back: "Start early, use active recall, practice past papers under timed conditions, and sleep well." },
+        { front: "What should you do the night before an exam?", back: "Light review only. Prioritize sleep — memory consolidates during sleep." },
+        { front: "During the exam, what is a good first step?", back: "Quickly scan all questions, allocate time, and start with ones you know well." }
+      ],
+      "Mathematics|Algebra": [
+        { front: "What is a quadratic equation?", back: "An equation of the form ax² + bx + c = 0, where a ≠ 0." },
+        { front: "Quadratic formula", back: "x = [-b ± √(b² - 4ac)] / (2a)" },
+        { front: "What is a linear equation?", back: "An equation that forms a straight line, typically y = mx + c." },
+        { front: "What does 'factorize' mean?", back: "Expressing an expression as a product of its factors." }
+      ],
+      "Mathematics|Geometry": [
+        { front: "Pythagoras Theorem", back: "In a right triangle: a² + b² = c² (c is the hypotenuse)." },
+        { front: "Area of a circle", back: "πr²" },
+        { front: "Sum of angles in a triangle", back: "180 degrees" }
+      ],
+      "Physics|Mechanics": [
+        { front: "Newton's First Law", back: "An object stays at rest or in uniform motion unless acted upon by a net external force (Inertia)." },
+        { front: "Newton's Second Law", back: "F = ma (Force equals mass times acceleration)." },
+        { front: "What is velocity?", back: "Speed in a given direction (vector quantity)." },
+        { front: "Formula for kinetic energy", back: "KE = ½ mv²" }
+      ],
+      "Physics|Electricity": [
+        { front: "Ohm's Law", back: "V = IR (Voltage = Current × Resistance)" },
+        { front: "Unit of electric current", back: "Ampere (A)" },
+        { front: "What is resistance?", back: "Opposition to the flow of electric current, measured in ohms (Ω)." }
+      ],
+      "Chemistry|Atomic Structure": [
+        { front: "What is an atom?", back: "The smallest unit of an element that retains its chemical properties." },
+        { front: "Proton charge and location", back: "Positive charge (+1), located in the nucleus." },
+        { front: "Electron charge and location", back: "Negative charge (−1), orbits the nucleus in shells." },
+        { front: "Atomic number", back: "Number of protons in the nucleus of an atom." }
+      ],
+      "Chemistry|Periodic Table": [
+        { front: "What do groups in the periodic table represent?", back: "Vertical columns of elements with similar chemical properties (same number of valence electrons)." },
+        { front: "What do periods represent?", back: "Horizontal rows. Period number indicates the number of electron shells." }
+      ],
+      "Biology|Cell Biology": [
+        { front: "What is the powerhouse of the cell?", back: "Mitochondria — site of cellular respiration and ATP production." },
+        { front: "Function of the cell membrane", back: "Controls what enters and leaves the cell; maintains homeostasis." },
+        { front: "Difference between plant and animal cells", back: "Plant cells have cell wall, chloroplasts, and large central vacuole; animal cells do not." }
+      ],
+      "Biology|Genetics": [
+        { front: "What is DNA?", back: "Deoxyribonucleic acid — the molecule that carries genetic information." },
+        { front: "What is a gene?", back: "A segment of DNA that codes for a specific protein or trait." },
+        { front: "Mendel's Law of Segregation", back: "Allele pairs separate during gamete formation; each gamete receives one allele." }
+      ],
+      "English|Grammar": [
+        { front: "What is a noun?", back: "A word that names a person, place, thing, or idea." },
+        { front: "What is a verb?", back: "A word that expresses an action or state of being." },
+        { front: "Subject-verb agreement", back: "The subject and verb must agree in number (singular/plural)." }
+      ],
+      "English|Vocabulary": [
+        { front: "Best way to learn new words?", back: "Learn them in context, use active recall, and review with spaced repetition." },
+        { front: "What is a synonym?", back: "A word that has the same or nearly the same meaning as another word." }
+      ],
+      "Computer|Programming Basics": [
+        { front: "What is a variable?", back: "A named storage location that holds a value which can change during program execution." },
+        { front: "What is a loop?", back: "A control structure that repeats a block of code while a condition is true." },
+        { front: "What is an algorithm?", back: "A step-by-step procedure to solve a problem or perform a task." }
+      ],
+      "History|World History": [
+        { front: "When did World War I begin?", back: "1914" },
+        { front: "What was the Industrial Revolution?", back: "A period of major industrialization and technological change that began in Britain in the late 18th century." }
+      ],
+      "Economics|Microeconomics": [
+        { front: "What is demand?", back: "The quantity of a good that consumers are willing and able to buy at various prices." },
+        { front: "Law of Demand", back: "As price increases, quantity demanded decreases (other factors constant)." }
+      ]
+    };
+
+    // Sample quiz questions by subject
+    const QUIZ_BANK = {
+      "General": [
+        { q: "Which study method is generally most effective for long-term retention?", options: ["Re-reading notes many times", "Active recall / self-testing", "Highlighting everything", "Cramming the night before"], answer: 1 },
+        { q: "What is the main idea behind Spaced Repetition?", options: ["Study everything in one long session", "Review material at increasing time intervals", "Only study when motivated", "Copy notes multiple times"], answer: 1 },
+        { q: "In the Pomodoro Technique, a standard focus session lasts:", options: ["10 minutes", "25 minutes", "45 minutes", "90 minutes"], answer: 1 },
+        { q: "The Feynman Technique involves:", options: ["Listening to lectures at 2x speed", "Explaining a concept in simple language", "Using only flashcards", "Studying in complete silence"], answer: 1 }
+      ],
+      "Mathematics": [
+        { q: "What is the quadratic formula used for?", options: ["Finding the area of a circle", "Solving equations of the form ax² + bx + c = 0", "Calculating slope", "Finding the mean"], answer: 1 },
+        { q: "In a right triangle, Pythagoras theorem states:", options: ["a + b = c", "a² + b² = c²", "a² - b² = c²", "2a + 2b = c"], answer: 1 },
+        { q: "The slope of a horizontal line is:", options: ["Undefined", "1", "0", "-1"], answer: 2 },
+        { q: "What is the value of π (approx)?", options: ["2.14", "3.14", "4.13", "1.41"], answer: 1 }
+      ],
+      "Physics": [
+        { q: "Newton's Second Law is commonly written as:", options: ["F = mv", "F = ma", "E = mc²", "V = IR"], answer: 1 },
+        { q: "Ohm's Law states:", options: ["V = IR", "F = ma", "P = IV", "E = hf"], answer: 0 },
+        { q: "The SI unit of force is:", options: ["Joule", "Watt", "Newton", "Pascal"], answer: 2 },
+        { q: "Kinetic energy is given by:", options: ["mgh", "½mv²", "mv", "Fd"], answer: 1 }
+      ],
+      "Chemistry": [
+        { q: "The atomic number of an element equals the number of:", options: ["Neutrons", "Protons", "Electrons + Neutrons", "Nucleons"], answer: 1 },
+        { q: "What is the charge of an electron?", options: ["Positive", "Negative", "Neutral", "Variable"], answer: 1 },
+        { q: "Groups in the periodic table are:", options: ["Horizontal rows", "Vertical columns", "Diagonal lines", "Blocks only"], answer: 1 },
+        { q: "pH of a neutral solution is approximately:", options: ["0", "7", "14", "1"], answer: 1 }
+      ],
+      "Biology": [
+        { q: "Which organelle is known as the powerhouse of the cell?", options: ["Nucleus", "Ribosome", "Mitochondria", "Golgi apparatus"], answer: 2 },
+        { q: "DNA stands for:", options: ["Deoxyribonucleic acid", "Dinucleic acid", "Deoxyribose acid", "Dual nucleic acid"], answer: 0 },
+        { q: "Plant cells have which structure that animal cells lack?", options: ["Mitochondria", "Cell wall", "Nucleus", "Ribosomes"], answer: 1 },
+        { q: "The basic unit of heredity is the:", options: ["Chromosome", "Gene", "Protein", "Cell"], answer: 1 }
+      ],
+      "English": [
+        { q: "A noun is a word that:", options: ["Shows action", "Names a person, place, thing or idea", "Describes a noun", "Joins clauses"], answer: 1 },
+        { q: "Subject-verb agreement means:", options: ["Subject and verb must agree in number", "Subject comes before verb always", "Verbs must be in past tense", "Subjects must be plural"], answer: 0 },
+        { q: "A synonym is:", options: ["A word with opposite meaning", "A word with similar meaning", "A type of verb", "A punctuation mark"], answer: 1 }
+      ],
+      "Computer": [
+        { q: "A variable in programming is:", options: ["A fixed value", "A named storage that can hold changing values", "A type of loop", "An error"], answer: 1 },
+        { q: "An algorithm is:", options: ["A programming language", "A step-by-step procedure to solve a problem", "A type of hardware", "A database"], answer: 1 },
+        { q: "A loop is used to:", options: ["Store data", "Repeat a block of code", "Define a function", "Import libraries"], answer: 1 }
+      ],
+      "History": [
+        { q: "World War I began in which year?", options: ["1912", "1914", "1918", "1939"], answer: 1 },
+        { q: "The Industrial Revolution began primarily in:", options: ["France", "Germany", "Britain", "USA"], answer: 2 }
+      ],
+      "Economics": [
+        { q: "The Law of Demand states that as price increases:", options: ["Demand increases", "Quantity demanded decreases", "Supply becomes zero", "Price becomes irrelevant"], answer: 1 },
+        { q: "Microeconomics mainly studies:", options: ["National income", "Individual markets and agents", "Government budgets only", "International trade only"], answer: 1 }
+      ]
+    };
+
+    // ========== STATE ==========
+    let selectedTopics = new Set();
+    let currentCards = [];
+    let currentCardIdx = 0;
+    let isFlipped = false;
+    let quizQuestions = [];
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    // ========== NAVIGATION ==========
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.page === id));
+      document.querySelectorAll('.mobile-nav button').forEach(t => t.classList.toggle('active', t.dataset.page === id));
+      
+      if (id === 'flashcards') refreshFlashcards();
+      if (id === 'quiz') refreshQuiz();
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => showPage(tab.dataset.page));
+    });
+
+    // ========== PROFILE & TOPICS ==========
+    function onProfileChange() {
+      const country = document.getElementById('selCountry').value;
+      const cls = document.getElementById('selClass').value;
+      const subject = document.getElementById('selSubject').value;
+
+      // Update summary
+      const classLabels = {
+        "6-8": "Middle School",
+        "9-10": "Secondary",
+        "11-12": "Higher Secondary",
+        "College": "College",
+        "Competitive": "Competitive Exams"
+      };
+      document.getElementById('profileSummary').textContent = 
+        `${classLabels[cls] || cls} · ${subject}${country !== 'General' ? ' · ' + country : ''}`;
+
+      // Build topic chips
+      renderTopicChips();
+      refreshFlashcards();
+      refreshQuiz();
+
+      // Save preferences
+      localStorage.setItem('ss_country', country);
+      localStorage.setItem('ss_class', cls);
+      localStorage.setItem('ss_subject', subject);
+    }
+
+    function renderTopicChips() {
+      const subject = document.getElementById('selSubject').value;
+      const topics = TOPICS[subject] || TOPICS["General"];
+      const containers = [document.getElementById('topicChips'), document.getElementById('fcTopicChips')];
+      
+      containers.forEach(container => {
+        if (!container) return;
+        container.innerHTML = '';
+        topics.forEach(t => {
+          const chip = document.createElement('button');
+          chip.className = 'chip' + (selectedTopics.has(t) ? ' active' : '');
+          chip.textContent = t;
+          chip.onclick = () => toggleTopic(t);
+          container.appendChild(chip);
+        });
+      });
+    }
+
+    function toggleTopic(topic) {
+      if (selectedTopics.has(topic)) selectedTopics.delete(topic);
+      else selectedTopics.add(topic);
+      renderTopicChips();
+      refreshFlashcards();
+      refreshQuiz();
+    }
+
+    // ========== FLASHCARDS ==========
+    function refreshFlashcards() {
+      const subject = document.getElementById('selSubject').value;
+      document.getElementById('fcSubjectLabel').textContent = `· ${subject}`;
+      
+      currentCards = [];
+      const topics = selectedTopics.size > 0 
+        ? [...selectedTopics] 
+        : (TOPICS[subject] || TOPICS["General"]);
+
+      topics.forEach(topic => {
+        const key = `${subject}|${topic}`;
+        if (CARD_BANK[key]) {
+          CARD_BANK[key].forEach(c => currentCards.push({...c, topic, subject}));
+        }
+      });
+
+      // Fallback to general study skills if empty
+      if (currentCards.length === 0) {
+        const fallback = CARD_BANK["General|Study Skills"] || [];
+        fallback.forEach(c => currentCards.push({...c, topic: "Study Skills", subject: "General"}));
+      }
+
+      currentCardIdx = 0;
+      isFlipped = false;
+      renderCard();
+    }
+
+    function renderCard() {
+      if (currentCards.length === 0) {
+        document.getElementById('cardContent').textContent = "No cards for this selection. Try another subject or topic.";
+        document.getElementById('cardMeta').textContent = '';
+        document.getElementById('cardNum').textContent = '0';
+        document.getElementById('cardTotal').textContent = '0';
+        return;
+      }
+      const card = currentCards[currentCardIdx];
+      isFlipped = false;
+      document.getElementById('cardSide').textContent = 'Front';
+      document.getElementById('cardContent').textContent = card.front;
+      document.getElementById('cardMeta').textContent = card.topic || '';
+      document.getElementById('flashcard').classList.remove('flipped');
+      document.getElementById('cardNum').textContent = currentCardIdx + 1;
+      document.getElementById('cardTotal').textContent = currentCards.length;
+    }
+
+    function flipCard() {
+      if (currentCards.length === 0) return;
+      isFlipped = !isFlipped;
+      const card = currentCards[currentCardIdx];
+      document.getElementById('cardSide').textContent = isFlipped ? 'Back' : 'Front';
+      document.getElementById('cardContent').textContent = isFlipped ? card.back : card.front;
+      document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+    }
+
+    function nextCard() {
+      if (currentCards.length === 0) return;
+      currentCardIdx = (currentCardIdx + 1) % currentCards.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (currentCards.length === 0) return;
+      currentCardIdx = (currentCardIdx - 1 + currentCards.length) % currentCards.length;
+      renderCard();
+    }
+
+    function markCard(known) {
+      bumpStat('ss_cards');
+      nextCard();
+    }
+
+    // ========== QUIZ ==========
+    function refreshQuiz() {
+      const subject = document.getElementById('selSubject').value;
+      document.getElementById('quizSubjectLabel').textContent = `· ${subject}`;
+      
+      quizQuestions = QUIZ_BANK[subject] || QUIZ_BANK["General"] || [];
+      // If topics selected and we want finer control we could filter further; for now subject-level is good.
+      qIndex = 0;
+      score = 0;
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      if (quizQuestions.length === 0) {
+        document.getElementById('questionText').textContent = "No questions for this subject yet. Try General or another subject.";
+        document.getElementById('options').innerHTML = '';
+        document.getElementById('qNum').textContent = '0';
+        document.getElementById('qTotal').textContent = '0';
+        return;
+      }
+      const q = quizQuestions[qIndex];
+      document.getElementById('qNum').textContent = qIndex + 1;
+      document.getElementById('qTotal').textContent = quizQuestions.length;
+      document.getElementById('questionText').textContent = q.q;
+      document.getElementById('quizBar').style.width = ((qIndex + 1) / quizQuestions.length * 100) + '%';
+      document.getElementById('nextQBtn').style.display = 'none';
+      document.getElementById('quizResult').style.display = 'none';
+
+      const opts = document.getElementById('options');
+      opts.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option';
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(i, btn);
+        opts.appendChild(btn);
+      });
+    }
+
+    function selectOption(i, btn) {
+      if (answered) return;
+      answered = true;
+      const q = quizQuestions[qIndex];
+      document.querySelectorAll('.option').forEach((o, idx) => {
+        o.disabled = true;
+        if (idx === q.answer) o.classList.add('correct');
+        else if (idx === i && i !== q.answer) o.classList.add('wrong');
+      });
+      if (i === q.answer) score++;
+      document.getElementById('nextQBtn').style.display = 'inline-flex';
+      if (qIndex === quizQuestions.length - 1) {
+        document.getElementById('nextQBtn').textContent = 'See Results';
+      }
+    }
+
+    function nextQuestion() {
+      if (qIndex < quizQuestions.length - 1) {
+        qIndex++;
+        loadQuestion();
+      } else {
+        document.getElementById('questionText').textContent = 'Quiz Complete!';
+        document.getElementById('options').innerHTML = '';
+        document.getElementById('nextQBtn').style.display = 'none';
+        const result = document.getElementById('quizResult');
+        result.style.display = 'block';
+        result.innerHTML = `You scored <strong>${score} / ${quizQuestions.length}</strong> (${Math.round(score/quizQuestions.length*100)}%)`;
+        bumpStat('ss_quizzes');
+      }
+    }
+
+    function restartQuiz() {
+      qIndex = 0;
+      score = 0;
+      loadQuestion();
+    }
+
+    // ========== STATS ==========
+    function loadStats() {
+      document.getElementById('statCards').textContent = localStorage.getItem('ss_cards') || 0;
+      document.getElementById('statQuizzes').textContent = localStorage.getItem('ss_quizzes') || 0;
+      document.getElementById('statMinutes').textContent = localStorage.getItem('ss_minutes') || 0;
+      document.getElementById('statStreak').textContent = localStorage.getItem('ss_streak') || 1;
+    }
+    function bumpStat(key, amount = 1) {
+      const val = parseInt(localStorage.getItem(key) || 0) + amount;
+      localStorage.setItem(key, val);
+      loadStats();
+    }
+    loadStats();
+
+    // ========== READING / NOTES ==========
+    function addNote() {
+      const input = document.getElementById('noteInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const list = document.getElementById('notesList');
+      const div = document.createElement('div');
+      div.className = 'note-item';
+      div.textContent = text;
+      list.prepend(div);
+      input.value = '';
+      const notes = JSON.parse(localStorage.getItem('ss_notes') || '[]');
+      notes.unshift(text);
+      localStorage.setItem('ss_notes', JSON.stringify(notes.slice(0, 20)));
+    }
+
+    function loadNotes() {
+      const notes = JSON.parse(localStorage.getItem('ss_notes') || '[]');
+      const list = document.getElementById('notesList');
+      list.innerHTML = '';
+      notes.forEach(n => {
+        const div = document.createElement('div');
+        div.className = 'note-item';
+        div.textContent = n;
+        list.appendChild(div);
+      });
+    }
+    loadNotes();
+
+    function clearReader() {
+      document.getElementById('readerText').value = '';
+      document.getElementById('readerStats').textContent = '';
+    }
+
+    function countWords() {
+      const text = document.getElementById('readerText').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('readerStats').textContent = `Word count: ${words}`;
+    }
+
+    function estimateReadTime() {
+      const text = document.getElementById('readerText').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      document.getElementById('readerStats').textContent = `Estimated reading time: ~${mins} min`;
+    }
+
+    // ========== TIMER ==========
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    let isRunning = false;
+    let currentModeMins = 25;
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById('timerDisplay').textContent = 
+        `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    function setMode(mins, btn) {
+      if (isRunning) return;
+      currentModeMins = mins;
+      timerSeconds = mins * 60;
+      updateTimerDisplay();
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        document.getElementById('timerBtn').textContent = 'Start';
+      } else {
+        isRunning = true;
+        document.getElementById('timerBtn').textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            isRunning = false;
+            document.getElementById('timerBtn').textContent = 'Start';
+            if (currentModeMins === 25) {
+              const sessions = parseInt(localStorage.getItem('ss_sessions') || 0) + 1;
+              localStorage.setItem('ss_sessions', sessions);
+              document.getElementById('sessionsCount').textContent = sessions;
+              bumpStat('ss_minutes', 25);
+            }
+            alert("Time's up! Great work 🎉");
+            timerSeconds = currentModeMins * 60;
+            updateTimerDisplay();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      timerSeconds = currentModeMins * 60;
+      updateTimerDisplay();
+      document.getElementById('timerBtn').textContent = 'Start';
+    }
+
+    document.getElementById('sessionsCount').textContent = localStorage.getItem('ss_sessions') || 0;
+
+    // ========== STUDY AI ==========
+    const studyReplies = [
+      { keys: ['active recall', 'recall', 'test myself'], reply: "Active Recall is one of the strongest techniques. Close your notes and try to write or say everything you remember, then check what you missed." },
+      { keys: ['spaced', 'repetition', 'forgetting'], reply: "Spaced Repetition means reviewing at expanding intervals (Day 1 → 3 → 7 → 14). It works with your brain's forgetting curve." },
+      { keys: ['pomodoro', 'focus', 'concentration'], reply: "Try 25 minutes focused work + 5 minute break. After 4 rounds take a longer break. Put your phone away." },
+      { keys: ['exam', 'test', 'prepare'], reply: "Start early, use active recall, practice past papers under timed conditions, and sleep well the night before." },
+      { keys: ['memorize', 'memory', 'remember'], reply: "Use active recall + spaced repetition. Create mental images, teach the material to someone else, and connect new info to what you already know." },
+      { keys: ['read', 'reading', 'comprehension'], reply: "Preview headings first, ask questions while reading, summarize each section in your own words, and review with active recall later." },
+      { keys: ['math', 'algebra', 'equation'], reply: "For Math: practice problems daily, understand the 'why' behind formulas, and mix different problem types (interleaving) instead of doing only one type at a time." },
+      { keys: ['physics', 'force', 'newton'], reply: "Physics improves with problem-solving. Always draw diagrams, list knowns/unknowns, and check units. Practice deriving formulas instead of only memorizing them." },
+      { keys: ['chemistry', 'atom', 'periodic'], reply: "Chemistry: master the periodic trends and bonding concepts first. Practice balancing equations and use flashcards for reactions and definitions." },
+      { keys: ['biology', 'cell', 'genetics'], reply: "Biology: draw and label diagrams, use flashcards for terminology, and explain processes out loud (Feynman technique works especially well here)." },
+      { keys: ['hello', 'hi', 'hey', 'help'], reply: "Hey! Tell me your subject or ask about study methods, exam prep, memorization, or focus. I'll tailor advice to your current selection." }
+    ];
+
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const messages = document.getElementById('chatMessages');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg user';
+      userMsg.textContent = text;
+      messages.appendChild(userMsg);
+      input.value = '';
+
+      setTimeout(() => {
+        const lower = text.toLowerCase();
+        let reply = `Good question! Based on your selection (${document.getElementById('selSubject').value}), focus on active recall and spaced practice. Want specific tips for a topic?`;
+        for (const item of studyReplies) {
+          if (item.keys.some(k => lower.includes(k))) {
+            reply = item.reply;
+            break;
+          }
+        }
+        const botMsg = document.createElement('div');
+        botMsg.className = 'msg bot';
+        botMsg.innerHTML = reply.replace(/\n/g, '<br>');
+        messages.appendChild(botMsg);
+        messages.scrollTop = messages.scrollHeight;
+      }, 450);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    // ========== INIT ==========
+    // Restore saved preferences
+    if (localStorage.getItem('ss_country')) document.getElementById('selCountry').value = localStorage.getItem('ss_country');
+    if (localStorage.getItem('ss_class')) document.getElementById('selClass').value = localStorage.getItem('ss_class');
+    if (localStorage.getItem('ss_subject')) document.getElementById('selSubject').value = localStorage.getItem('ss_subject');
+
+    onProfileChange();
+  </script>
+</body>
+</html>
